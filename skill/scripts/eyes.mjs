@@ -188,7 +188,7 @@ function hideFloating(selector) {
   const region = document.querySelector(selector);
   for (const el of document.querySelectorAll('body *')) {
     if (el.contains(region) || region.contains(el)) continue;
-    if (['fixed', 'sticky'].includes(getComputedStyle(el).position)) el.style.setProperty('visibility', 'hidden', 'important');
+    if (['fixed', 'sticky'].includes(getComputedStyle(el).position)) el.style.cssText += ';opacity:0!important;transition:none!important;animation:none!important'; // Children can undo visibility, not opacity.
   }
 }
 

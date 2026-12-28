@@ -19,7 +19,7 @@ button{background:rgb(10,20,30);transition:background .2s} button:hover{backgrou
 @media(max-width:600px){.card{width:120px}}</style>
 <section id=hero><div class=card></div><svg width=50 height=50><rect width=50 height=50 fill="rgb(9,8,7)"/></svg><button>Go</button></section><section id=two>Two</section><section id=three>Three</section>`;
 
-const stickyBar = '<div style="position:fixed;top:0;left:0;width:100%;height:60px;background:red"></div>';
+const stickyBar = '<div style="position:fixed;top:0;left:0;width:100%;height:60px;background:red"><b style="visibility:visible">Cookies</b></div>';
 
 let dir, url, look;
 before(async () => {
