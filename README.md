@@ -10,7 +10,9 @@
 
 A [Claude Code](https://claude.com/claude-code) skill. Give it a link and it numbers every section of the page, asks what caught your eye, measures that part down to the pixel, takes it apart, and helps you build your own.
 
-![Left: a sample page with each section numbered. Right: section 2 with its exact type, glow, motion and hover values.](docs/demo.png)
+![A record shop page with every section numbered, the exact size, spin and colors of its big record, and the same idea rebuilt as a pizza place.](docs/demo.png)
+
+*Both pages are [made up for this example](demo).*
 
 ## Install
 
