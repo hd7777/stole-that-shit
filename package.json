@@ -7,7 +7,7 @@
   "bin": { "stole-that-shit": "install.mjs" },
   "files": ["install.mjs", "skill"],
   "scripts": { "test": "node --test test/*.test.mjs", "bench": "node bench/sites.mjs" },
-  "engines": { "node": ">=22.23.4" },
+  "engines": { "node": ">=22" },
   "repository": { "type": "git", "url": "git+https://github.com/hd7777/stole-that-shit.git" },
   "license": "MIT"
 }

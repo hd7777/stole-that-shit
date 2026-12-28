@@ -31,6 +31,12 @@ export function nodeIsSupported(version) {
   return minimum ? minor > minimum[0] || (minor === minimum[0] && patch >= minimum[1]) : major > 26;
 }
 
+// Only REA needs the newest Node. The rest runs on any Node 22 or later.
+export function nodeProblem(version, needsRea) {
+  if (needsRea ? nodeIsSupported(version) : Number(version.split('.')[0]) >= 22) return undefined;
+  return `Node ${version} is too old${needsRea ? ' for REA' : ''}. Use 22.23.4+, 24.22.1+ or 26.12.1+ from https://nodejs.org. If you have a newer one already, put its folder first in PATH.`;
+}
+
 const environment = { ...process.env, PATH: [join(HOME, '.local', 'bin'), process.env.PATH].join(delimiter) };
 const succeeds = (command, ...args) => spawnSync(command, args, { env: environment, stdio: 'ignore' }).status === 0;
 
@@ -154,9 +160,13 @@ async function install({ yes, 'dry-run': dryRun }) {
     process.stdout.write(missing.has(part) ? `  + ${part.name}: ${part.adds}\n      from ${part.from}\n` : `  = ${part.name}: already here, left alone\n`);
   }
   process.stdout.write('\nUndo later with: npx github:hd7777/stole-that-shit uninstall\n');
-  if (dryRun) return;
+  const problem = nodeProblem(process.versions.node, [...missing].some((part) => part.name === 'rea'));
+  if (dryRun) {
+    if (problem) process.stdout.write(`\nBefore you install: ${problem}\n`);
+    return;
+  }
   if (!yes && !process.stdin.isTTY) throw new Error('Nothing was installed. Run it in a terminal to answer, or add --yes.');
-  if (!nodeIsSupported(process.versions.node)) throw new Error(`Node ${process.versions.node} is too old for REA. Use 22.23.4+, 24.22.1+ or 26.12.1+.`);
+  if (problem) throw new Error(problem);
   if (!succeeds('claude', '--version')) throw new Error('Claude Code is missing. Install it first: https://claude.com/claude-code');
   if (!(await approve(yes))) {
     process.exitCode = 1;

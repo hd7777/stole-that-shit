@@ -18,7 +18,7 @@ It shows what it will add and asks before it does anything. Then open a **new** 
 /stole-that-shit https://linear.app
 ```
 
-You need [Claude Code](https://claude.com/claude-code), git, and Node.js 22.23.4+, 24.22.1+ or 26.12.1+, on macOS or Linux. A full install takes about 1 GB of disk, mostly a browser and npm packages.
+You need [Claude Code](https://claude.com/claude-code), git, and Node.js 22.23.4+, 24.22.1+ or 26.12.1+, on macOS or Linux. If your Node is older, `--dry-run` tells you whether that matters on your machine: only REA needs the newer one. A full install takes about 1 GB of disk, mostly a browser and npm packages.
 
 | Command | What it does |
 |---|---|
