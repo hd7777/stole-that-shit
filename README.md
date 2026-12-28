@@ -1,6 +1,12 @@
+<div align="center">
+
+<img src="docs/banner.jpg" alt="Three Spider-Men pointing at each other" width="640">
+
 # Stole That Shit
 
 **See something you love on a website or app. Learn exactly how it works. Build your own version.**
+
+</div>
 
 A [Claude Code](https://claude.com/claude-code) skill. Give it a link and it numbers every section of the page, asks what caught your eye, measures that part down to the pixel, takes it apart, and helps you build your own.
 
@@ -111,4 +117,4 @@ This project conducts the work of others and copies none of their code. All five
 [DeadInternetStudios/100x-engineer-skill](https://github.com/DeadInternetStudios/100x-engineer-skill),
 [DannyMac180/skills](https://github.com/DannyMac180/skills).
 
-[MIT](LICENSE)
+[MIT](LICENSE), except the Spider-Man meme at the top, which belongs to its owners.
