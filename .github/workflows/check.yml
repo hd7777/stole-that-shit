@@ -29,7 +29,9 @@ jobs:
           claude plugin list | grep superpowers@
           claude plugin list | grep ui-ux-pro-max@
       - name: First result from the installed copy
-        run: time node ~/.claude/skills/stole-that-shit/scripts/eyes.mjs map "file://$PWD/demo/index.html" --out /tmp/first
+        run: |
+          printf '<section style="height:500px">One</section><section style="height:500px">Two</section>' > /tmp/page.html
+          time node ~/.claude/skills/stole-that-shit/scripts/eyes.mjs map file:///tmp/page.html --out /tmp/first
       - run: npm test
       - name: Uninstall leaves nothing behind
         run: |
