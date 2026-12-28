@@ -1,0 +1,39 @@
+name: check
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  clean-install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install -g @anthropic-ai/claude-code
+      - name: Show the plan
+        run: node install.mjs --dry-run
+      - name: Install everything on a clean machine
+        run: node install.mjs --yes
+      - name: Every skill is in place
+        run: |
+          for skill in stole-that-shit be-delusional reverse-engineer-anything 100x 100x-mockup; do test -f ~/.claude/skills/$skill/SKILL.md; done
+          claude plugin list | grep superpowers@
+          claude plugin list | grep ui-ux-pro-max@
+      - name: First result from the installed copy
+        run: time node ~/.claude/skills/stole-that-shit/scripts/eyes.mjs map "file://$PWD/demo/index.html" --out /tmp/first
+      - run: npm test
+      - name: Uninstall leaves nothing behind
+        run: |
+          node install.mjs uninstall
+          test ! -e ~/.stole-that-shit
+          for skill in stole-that-shit be-delusional reverse-engineer-anything 100x; do test ! -e ~/.claude/skills/$skill; done
+          ! claude plugin list | grep -E 'superpowers@|ui-ux-pro-max@'
